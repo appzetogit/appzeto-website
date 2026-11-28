@@ -3,7 +3,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { Link, NavLink, Nav, useLocation } from './router.jsx'
 import { LogoCompact, Phone } from './Brand.jsx'
-import LogoSkits from './LogoSkits.jsx'
 import { Opening, Progress, useReveal } from './Motion.jsx'
 import Sticky, { WaIcon } from './Sticky.jsx'
 import { SiteCtx, useSite, waLinkOf } from './site.jsx'
@@ -26,7 +25,7 @@ function Header() {
   return <header className="head"><Progress />
     <a className="skip" href="#main">Skip to content</a>
     <div className="wrap head-in">
-      <Link to="/" className="head-logo" aria-label="Appzeto home"><LogoCompact /><LogoSkits /></Link>
+      <Link to="/" className="head-logo" aria-label="Appzeto home"><LogoCompact /></Link>
       <nav className="head-nav" aria-label="Main">{nav.map(([to, t]) => to.includes('#') ? <Link key={to} to={to}>{t}</Link> : <NavLink key={to} to={to}>{t}</NavLink>)}</nav>
       <Link to="/contact" className="btn btn-sm">Tell us your idea</Link>
       <button className="burger" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><svg viewBox="0 0 32 32" width="28" aria-hidden="true">{open ? <path d="M8 8l16 16M24 8L8 24" /> : <path d="M12 7l-8 9 8 9M20 7l8 9-8 9" />}</svg></button>
