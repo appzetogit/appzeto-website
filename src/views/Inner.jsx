@@ -68,17 +68,7 @@ export function Product({ p }) {
     <section className="sec sec-t"><div className="wrap others"><h2 className="h-l">Other platforms</h2>{products.filter(o => o !== p).slice(0, 4).map(o => <Link key={o.id} to={o.path}><Phone name={o.id} /><span><b>{o.name}</b>{o.line}</span></Link>)}</div></section>
     <Cta /></>
 }
-export function Products() {
-  return <><Top title="Apps you can launch" text="Take one, take a few, or put them all in one app." screen="super" letter="A">
-      <nav className="jump" aria-label="Products">{products.map(p => <Link key={p.id} className="btn" to={p.path}>{p.name}</Link>)}</nav></Top>
-    <section className="sec"><div className="wrap prod-rows">{products.map(p => <article key={p.id} className={`prod-row pr-${p.id}`}>
-      <Link to={p.path} className="pr-phone" aria-label={`Open ${p.name}`}><Phone name={p.id} /></Link>
-      <div><ProductLogo id={p.id} /><h2 className="h-xl">{p.name}</h2><p className="lead">{p.intro}</p>
-        <ul className="pr-roles">{p.roles.map(r => <li key={r.who}><b>{r.who}</b><ul className="pr-feats">{r.does.slice(0, 4).map(d => <li key={d}>{d}</li>)}</ul></li>)}</ul>
-        <div className="row"><Link className={p.id === 'taxi' ? 'btn btn-y' : 'btn btn-k'} to={p.path}>See {p.name}</Link><Link className="txt" to="/contact">Ask for a demo</Link></div></div>
-    </article>)}</div></section>
-    <Cta t="Need something we haven’t built yet?" /></>
-}
+export { default as Products } from './Products.jsx'
 export function Services() {
   const ref = useLive(), more = useLive()
   return <><Top title="What we make" text="Five things we build most, and five that keep them growing after launch." screen="mobile-application" tone="top-food top-sm">
