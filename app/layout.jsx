@@ -21,7 +21,7 @@ export const metadata = {
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#F3FAF8', colorScheme: 'light only' }
 
 // Runs before first paint: marks JS as on, and starts the opening unless motion is reduced.
-const boot = "var d=document.documentElement;d.classList.add('js');if(location.pathname.indexOf('/admin')!==0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('opening')"
+const boot = "var d=document.documentElement;d.classList.add('js');var s;try{s=sessionStorage.getItem('az_open');sessionStorage.setItem('az_open','1')}catch(e){}if(s)d.classList.add('seen');else if(location.pathname.indexOf('/admin')!==0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('opening')"
 
 // The fonts the first screen uses; preloaded so text does not redraw after the first paint
 const FONTS = ['baloo-2-latin-800', 'baloo-2-latin-700', 'mukta-latin-400', 'mukta-latin-600']

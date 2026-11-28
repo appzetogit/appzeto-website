@@ -244,7 +244,7 @@ html.opening{overflow:hidden}
 
 .cw-set,.cw-gr,.cw-cf{pointer-events:none}.st-lamp{animation:star .5s infinite alternate}
 /* The opening is in the server HTML now: keep it away without JS or with reduced motion */
-html:not(.js) .open{display:none}
+html:not(.js) .open,html.seen .open{display:none}
 @media (prefers-reduced-motion:reduce){.open{display:none}}
 /* Hero reached from another page: no opening logo to wait for, so it starts at once */
 .sh.quick .sh-panel{animation-delay:0ms}.sh.quick .sh-svg{animation-delay:120ms}

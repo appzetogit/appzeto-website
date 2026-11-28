@@ -10,7 +10,8 @@ const sincePaint = () => { const p = performance.getEntriesByName('first-content
 const VB = '36 -20 540 240'
 export function Opening() {
   const [st, setSt] = useState('play')
-  useEffect(() => { if (reduced()) setSt('gone') }, [])
+  // Plays once per visit: later full page loads in the same tab skip it (the boot script marks html.seen)
+  useEffect(() => { if (reduced() || document.documentElement.classList.contains('seen')) setSt('gone') }, [])
   useEffect(() => {
     if (st === 'gone' || (st === 'play' && reduced())) return
     const t = setTimeout(() => setSt(st === 'play' ? 'leave' : 'gone'), st === 'play' ? Math.max(0, 2000 - sincePaint()) : 1000)
