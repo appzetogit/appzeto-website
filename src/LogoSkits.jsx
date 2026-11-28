@@ -2,56 +2,81 @@
 import { useEffect, useState } from 'react'
 import './skits.css'
 
-// Little scenes that play one at a time beside the header logo: someone coding, getting an idea,
-// tipping back too far on a chair, and walking past with a coffee. Each comes in, plays and leaves.
-const I = '#06282A', T = '#06A4A5', D = '#0D5353', Y = '#FAFD0F', W = '#fff', S = '#E8A87C', G = '#33A77A'
+// A teammate in an Appzeto T-shirt, seen from the waist up behind a desk, facing you.
+// Short scenes play one at a time beside the header logo: coding, a chair slip, a coffee,
+// a wave and an idea. Each rises up from behind the desk, plays and drops back down.
+const I = '#06282A', T = '#06A4A5', D = '#0D5353', Y = '#FAFD0F', W = '#fff', S = '#E8A87C', G = '#33A77A', P = '#2A8C68'
 const rd = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' }
 
-const Head = ({ x, y }) => <g><circle cx={x} cy={y} r="8" fill={S} stroke={I} strokeWidth="2" /><path d={`M${x - 8} ${y - 1}q0-10 9-9.500q8 .500 7 7.500q-6-4-16 2z`} fill={I} /><circle cx={x + 4} cy={y} r="1.400" fill={I} /></g>
-const Chair = () => <g><path d="M16 64H44M16 64L12 38" {...rd} stroke={I} strokeWidth="4" /><path d="M30 66V84M20 86H40" {...rd} stroke={I} strokeWidth="3" /><circle cx="21" cy="88" r="2.600" fill={I} /><circle cx="39" cy="88" r="2.600" fill={I} /></g>
-// Seated person facing right; hips at 32,62
-const Sitter = ({ type }) => <g>
-  <path d="M32 62H52V82" {...rd} stroke={D} strokeWidth="6" /><path d="M50 84h9" {...rd} stroke={I} strokeWidth="5" />
-  <path d="M32 62L37 41" {...rd} stroke={I} strokeWidth="12" /><path d="M32 62L37 41" {...rd} stroke={T} strokeWidth="8.500" />
-  <Head x={40} y={29} />
-  <g className={type ? 'sk-type' : undefined}><path d="M37 43L50 50L63 50" {...rd} stroke={I} strokeWidth="6.500" /><path d="M37 43L50 50L63 50" {...rd} stroke={T} strokeWidth="3.500" /><circle cx="65" cy="50" r="3" fill={S} stroke={I} strokeWidth="1.500" /></g>
-</g>
-const Desk = () => <g><path d="M48 58H114" {...rd} stroke={I} strokeWidth="4" /><path d="M108 60V90" {...rd} stroke={I} strokeWidth="3" />
-  <path className="sk-glow" d="M70 54L80 33H86L88 54Z" fill={Y} opacity=".55" /><path d="M62 55H92M91 55L84 31" {...rd} stroke={I} strokeWidth="4" /></g>
-const Floor = () => <path d="M4 92H116" stroke={I} strokeWidth="2" strokeLinecap="round" opacity=".25" />
+const Desk = () => <g><path d="M0 78H120V100H0Z" fill={Y} /><path d="M0 78H120" stroke={I} strokeWidth="3" /></g>
+const Laptop = () => <g><path d="M26 78L29.500 60H66.500L70 78Z" fill="#E9EFF1" stroke={I} strokeWidth="2.400" strokeLinejoin="round" /><rect x="44" y="63.500" width="8" height="11" rx="2" fill={P} stroke={I} strokeWidth="1.200" /><rect x="45.600" y="65.600" width="4.800" height="6" fill={Y} /></g>
+const Hand = ({ x, y }) => <circle cx={x} cy={y} r="3.300" fill={S} stroke={I} strokeWidth="1.400" />
+const Arm = ({ d }) => <><path d={d} {...rd} stroke={I} strokeWidth="7.500" /><path d={d} {...rd} stroke={T} strokeWidth="4.500" /></>
+// Arms: left (your left) rests on the desk, right reaches the laptop keys
+const ArmL = ({ c = 'sk-type', children }) => <g className={c}><Arm d="M31 53Q30 58 36 59" />{children}<Hand x={37} y={59} /></g>
+const ArmR = ({ c = 'sk-type b' }) => <g className={c}><Arm d="M65 53Q66 58 60 59" /><Hand x={59} y={59} /></g>
+
+// Raised arms, swapped in for the typing arm
+const UpL = () => <g className="sk-in-arm"><Arm d="M31 53Q22 50 22 38" /><path d="M22 34V27" {...rd} stroke={I} strokeWidth="2.800" /><Hand x={22} y={35} /></g>
+const UpR = () => <g className="sk-in-arm"><g className="sk-wave"><Arm d="M65 53Q74 50 74 38" /><Hand x={74} y={35} /></g></g>
+function Body({ eyes = '', brow = '' }) {
+  return <g>
+    <path d="M43 39v9h10v-9" fill={S} stroke={I} strokeWidth="1.600" />
+    <path d="M26 80Q26 52 38 47H58Q70 52 70 80Z" fill={T} stroke={I} strokeWidth="2.400" strokeLinejoin="round" />
+    <path d="M43 47Q48 50.500 53 47" {...rd} stroke={D} strokeWidth="2.400" />
+    <rect x="44" y="51" width="8" height="10" rx="2" fill={Y} stroke={I} strokeWidth="1.200" />
+    <text x="48" y="59" textAnchor="middle" fontSize="8" fontWeight="900" fill={T} fontFamily="'Baloo 2',sans-serif">A</text>
+    <circle cx="35.500" cy="30" r="3" fill={S} stroke={I} strokeWidth="1.500" /><circle cx="60.500" cy="30" r="3" fill={S} stroke={I} strokeWidth="1.500" />
+    <circle cx="48" cy="29" r="12" fill={S} stroke={I} strokeWidth="2.200" />
+    <path d="M36 28Q35 15 48 15Q61 15 60 28Q57 21 49 21.500Q41 21 36 28Z" fill={I} />
+    <g className={brow}><path d="M40.500 25h5M50.500 25h5" {...rd} stroke={I} strokeWidth="1.600" /></g>
+    <g className={eyes}><g className="sk-blink"><circle cx="43.500" cy="30" r="1.900" fill={I} /><circle cx="52.500" cy="30" r="1.900" fill={I} /></g></g>
+    <path d="M44 35q4 3.500 8 0" {...rd} stroke={I} strokeWidth="1.800" />
+  </g>
+}
+// Person clipped to above the desk line, so they can rise from behind it
+const Person = ({ c = 'sk-rise', children }) => <g clipPath="url(#sk-above)"><g className={c}>{children}</g></g>
 
 function Code() {
-  return <g className="sk sk-pop"><Floor /><Desk /><Chair /><Sitter type />
-    <g className="sk-bubble"><rect x="62" y="2" width="50" height="20" rx="7" fill={W} stroke={I} strokeWidth="2" /><path d="M71 22l-4 7 9-7" fill={W} stroke={I} strokeWidth="2" strokeLinejoin="round" /><text x="87" y="16.500" textAnchor="middle" fontSize="12" fontWeight="800" fill={T} fontFamily="monospace">{'</>'}</text></g>
-    <g className="sk-done"><circle cx="104" cy="36" r="7" fill={G} stroke={I} strokeWidth="2" /><path d="M100.500 36l2.500 3 5-6" {...rd} stroke={W} strokeWidth="2.200" /></g>
+  return <g><g className="sk-fade"><Desk /></g>
+    <Person><Body eyes="sk-look" /><ArmL /><ArmR /></Person>
+    <g className="sk-fade"><Laptop /></g>
+    <g className="sk-bubble"><rect x="76" y="26" width="34" height="18" rx="6" fill={W} stroke={I} strokeWidth="2" /><path d="M82 44l-6 8 12-8" fill={W} stroke={I} strokeWidth="2" strokeLinejoin="round" /><text x="93" y="39" textAnchor="middle" fontSize="11" fontWeight="800" fill={T} fontFamily="monospace">{'</>'}</text></g>
+    <g className="sk-done"><circle cx="110" cy="62" r="6.500" fill={G} stroke={I} strokeWidth="2" /><path d="M106.800 62l2.300 2.700 4.400-5.400" {...rd} stroke={W} strokeWidth="2.200" /></g>
   </g>
 }
 function Idea() {
-  return <g className="sk sk-pop"><Floor /><Desk /><Chair /><Sitter type />
-    <g transform="translate(10 5)"><g className="sk-bulb"><g className="sk-rays">{[[-14, -2, -20, -5], [14, -2, 20, -5], [0, -16, 0, -22], [-10, -12, -14, -17], [10, -12, 14, -17]].map(([a, b, c, d]) => <path key={a + '' + b} d={`M${40 + a} ${8 + b}L${40 + c} ${8 + d}`} {...rd} stroke={I} strokeWidth="2.400" />)}</g>
-      <circle cx="40" cy="6" r="8" fill={Y} stroke={I} strokeWidth="2" /><path d="M36 13h8v5h-8z" fill={W} stroke={I} strokeWidth="2" strokeLinejoin="round" /></g></g>
+  return <g><g className="sk-fade"><Desk /></g>
+    <Person><Body brow="sk-brow" /><g className="sk-out-arm"><ArmL /></g><UpL /><ArmR c="sk-type b sk-stop" /></Person>
+    <g className="sk-fade"><Laptop /></g>
+    <g className="sk-bulb"><g className="sk-rays">{[[-10, 0, -15, -1], [10, 0, 15, -1], [0, -10, 0, -15], [-7, -7, -11, -11], [7, -7, 11, -11]].map(([a, b, c, d]) => <path key={a + '' + b} d={`M${70 + a} ${8 + b}L${70 + c} ${8 + d}`} {...rd} stroke={I} strokeWidth="2.200" />)}</g>
+      <circle cx="70" cy="8" r="6.500" fill={Y} stroke={I} strokeWidth="2" /><path d="M67 14h6v4h-6z" fill={W} stroke={I} strokeWidth="1.800" strokeLinejoin="round" /></g>
   </g>
 }
-function Fall() {
-  return <g className="sk sk-pop"><Floor />
-    <g transform="translate(46 0)"><g className="sk-tip"><Chair /><Sitter /><path d="M36 58H54" {...rd} stroke={I} strokeWidth="4" /><path d="M54 58L57 44" {...rd} stroke={I} strokeWidth="3" /></g></g>
-    <text className="sk-oops" x="100" y="22" textAnchor="middle" fontSize="20" fontWeight="900" fill={I}>!</text>
-    <g className="sk-stars">{[0, 120, 240].map(a => <g key={a} transform={`rotate(${a} 14 48)`}><path d="M14 33l1.600 3.400 3.400 1.600-3.400 1.600L14 43l-1.600-3.400L9 38l3.400-1.600z" fill={Y} stroke={I} strokeWidth="1.200" /></g>)}</g>
+function Slip() {
+  return <g><g className="sk-fade"><Desk /></g>
+    <Person c="sk-slip"><Body /><ArmL c="" /><ArmR c="" /></Person>
+    <g className="sk-fade"><Laptop /></g>
+    <text className="sk-oops" x="70" y="40" textAnchor="middle" fontSize="20" fontWeight="900" fill={I}>!</text>
+    <g className="sk-stars">{[0, 120, 240].map(a => <g key={a} transform={`rotate(${a} 48 52)`}><path d="M48 38l1.600 3.400 3.400 1.600-3.400 1.600L48 48l-1.600-3.400L43 43l3.400-1.600z" fill={Y} stroke={I} strokeWidth="1.200" /></g>)}</g>
   </g>
 }
 function Coffee() {
-  return <g className="sk sk-walk"><g className="sk-step">
-    <g className="sk-leg a"><path d="M0 62V88" {...rd} stroke={D} strokeWidth="6" /><path d="M0 89h7" {...rd} stroke={I} strokeWidth="5" /></g>
-    <g className="sk-leg b"><path d="M0 62V88" {...rd} stroke={D} strokeWidth="6" /><path d="M0 89h7" {...rd} stroke={I} strokeWidth="5" /></g>
-    <path d="M0 62V41" {...rd} stroke={I} strokeWidth="12" /><path d="M0 62V41" {...rd} stroke={T} strokeWidth="8.500" />
-    <Head x={2} y={29} />
-    <path d="M1 44L9 53L16 48" {...rd} stroke={I} strokeWidth="6.500" /><path d="M1 44L9 53L16 48" {...rd} stroke={T} strokeWidth="3.500" />
-    <path d="M14 38h10l-1.500 12h-7z" fill={W} stroke={I} strokeWidth="2" strokeLinejoin="round" /><path d="M14 42h10" stroke={R0} strokeWidth="3" />
-    {[0, 1].map(i => <path key={i} className={`sk-steam s${i}`} d={`M${17 + i * 4} 34q-3-4 0-7q3-3 0-7`} {...rd} stroke={I} strokeWidth="1.600" opacity=".6" />)}
-  </g></g>
+  return <g><g className="sk-fade"><Desk /></g>
+    <Person><Body eyes="sk-shut" /><ArmL c="sk-dip" /><ArmR c="sk-dip" />
+      <g className="sk-cup"><path d="M41 56h14v10q0 3-3 3h-8q-3 0-3-3z" fill={W} stroke={I} strokeWidth="1.800" strokeLinejoin="round" /><path d="M41 60h14" stroke={T} strokeWidth="3" /><Hand x={40} y={63} /><Hand x={56} y={63} />
+        {[0, 1].map(i => <path key={i} className={`sk-steam s${i}`} d={`M${45 + i * 6} 52q-3-3 0-6q3-3 0-6`} {...rd} stroke={I} strokeWidth="1.500" opacity=".6" />)}</g></Person>
+    <g className="sk-fade"><Laptop /></g>
+  </g>
 }
-const R0 = '#D9482B'
-const skits = [Code, Fall, Coffee, Idea]
+function Wave() {
+  return <g><g className="sk-fade"><Desk /></g>
+    <Person><Body brow="sk-brow" /><ArmL /><g className="sk-out-arm"><ArmR /></g><UpR /></Person>
+    <g className="sk-fade"><Laptop /></g>
+    <g className="sk-hi"><rect x="86" y="10" width="28" height="18" rx="6" fill={Y} stroke={I} strokeWidth="2" /><text x="100" y="23.500" textAnchor="middle" fontSize="11" fontWeight="900" fill={I} fontFamily="'Baloo 2',sans-serif">Hi!</text></g>
+  </g>
+}
+const skits = [Code, Slip, Coffee, Wave, Idea]
 const PLAY = 4200, GAP = 2600
 
 export default function LogoSkits() {
@@ -66,5 +91,5 @@ export default function LogoSkits() {
     return () => clearTimeout(t)
   }, [])
   const C = skits[k]
-  return <svg className="skits" viewBox="0 0 120 100" aria-hidden="true">{C && <C key={k} />}</svg>
+  return <svg className="skits" viewBox="0 0 120 100" aria-hidden="true"><clipPath id="sk-above"><path d="M-40-40H160V78H-40Z" /></clipPath>{C && <C key={k} />}</svg>
 }

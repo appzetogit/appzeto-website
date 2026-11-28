@@ -1,33 +1,52 @@
-/* Header logo skits. One scene plays for 4.2s, then the space stays empty for a moment. */
-.head-logo .skits{height:54px;width:auto;margin-left:4px;flex:none;overflow:visible}
+/* Header logo skits: one 4.2s scene, then the space stays empty for a moment. Transform and opacity only. */
+.head-logo .skits{height:64px;width:auto;margin-left:4px;flex:none;overflow:visible}
 .skits *{transform-box:view-box}
-.sk-pop{transform-origin:60px 92px;animation:sk-pop 4.2s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes sk-pop{0%{transform:scale(0);opacity:0}9%{transform:scale(1);opacity:1}90%{transform:scale(1);opacity:1}100%{transform:scale(.2) translateY(20px);opacity:0}}
-/* typing hands */
-.sk-type{transform-origin:37px 43px;animation:sk-type .22s ease-in-out infinite alternate}
-@keyframes sk-type{to{transform:rotate(-7deg)}}
-.sk-glow{animation:sk-glow .5s ease-in-out infinite alternate}@keyframes sk-glow{to{opacity:.2}}
-.sk-bubble{transform-origin:70px 26px;animation:sk-in .35s .7s cubic-bezier(.3,1.8,.5,1) both}
-.sk-done{transform-origin:104px 36px;animation:sk-in .35s 2.4s cubic-bezier(.3,1.9,.5,1) both}
+.sk-fade{animation:sk-fade 4.2s both}
+@keyframes sk-fade{0%{opacity:0}8%,92%{opacity:1}100%{opacity:0}}
+/* rise from behind the desk and sink back */
+.sk-rise{animation:sk-rise 4.2s both}
+@keyframes sk-rise{0%{transform:translateY(46px)}11%{transform:translateY(0);animation-timing-function:ease-in}88%{transform:translateY(0)}100%{transform:translateY(46px)}}
+.sk-blink{transform-origin:48px 30px;animation:sk-blink 2.600s 1s infinite}
+@keyframes sk-blink{0%,90%,100%{transform:none}95%{transform:scaleY(.1)}}
+/* coding */
+.sk-type{animation:sk-type .17s ease-in-out infinite alternate}.sk-type.b{animation-delay:-.085s}
+@keyframes sk-type{to{transform:translateY(-2.600px)}}
+.sk-type.sk-stop{animation-iteration-count:8}
+.sk-look{animation:sk-look 4.2s both}
+@keyframes sk-look{0%,12%{transform:none}18%,52%{transform:translateY(1.800px)}58%,100%{transform:none}}
+.sk-bubble{transform-origin:80px 48px;animation:sk-in .35s .7s cubic-bezier(.3,1.8,.5,1) both}
+.sk-done{transform-origin:110px 62px;animation:sk-in .35s 2.4s cubic-bezier(.3,1.9,.5,1) both}
 @keyframes sk-in{from{transform:scale(0);opacity:0}}
-/* idea */
-.sk-bulb{transform-origin:40px 16px;animation:sk-in .4s 1.4s cubic-bezier(.3,1.9,.5,1) both}
-.sk-rays{opacity:0;transform-origin:40px 6px;animation:sk-rays .6s 1.8s ease-out infinite alternate}
+/* idea: stop typing, bulb, brows up, finger up */
+.sk-brow{animation:sk-brow 4.2s both}
+@keyframes sk-brow{0%,28%{transform:none}34%,80%{transform:translateY(-2.500px)}88%,100%{transform:none}}
+.sk-bulb{transform-origin:70px 18px;animation:sk-in .4s 1.2s cubic-bezier(.3,1.9,.5,1) both}
+.sk-rays{opacity:0;transform-origin:70px 8px;animation:sk-rays .6s 1.6s ease-out infinite alternate}
 @keyframes sk-rays{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
-/* chair tips back, rocks, then over it goes */
-.sk-tip{transform-origin:21px 88px;animation:sk-tip 4.2s ease-in-out both}
-@keyframes sk-tip{0%,12%{transform:rotate(0)}22%{transform:rotate(-11deg)}30%{transform:rotate(-3deg)}40%{transform:rotate(-14deg)}47%{transform:rotate(-12deg)}56%{transform:rotate(-80deg);animation-timing-function:cubic-bezier(.3,1.6,.6,1)}62%,100%{transform:rotate(-76deg)}}
-.sk-oops{transform-origin:100px 20px;animation:sk-oops 4.2s both}
-@keyframes sk-oops{0%,44%{transform:scale(0);opacity:0}50%{transform:scale(1.3);opacity:1}56%,100%{transform:scale(1);opacity:1}}
-.sk-stars{transform-origin:14px 48px;opacity:0;animation:sk-stars 4.2s linear both}
-@keyframes sk-stars{0%,58%{opacity:0;transform:rotate(0) scale(.4)}64%{opacity:1;transform:rotate(90deg) scale(1)}100%{opacity:1;transform:rotate(420deg) scale(1)}}
-/* coffee walk across */
-.sk-walk{animation:sk-walk 4.2s linear both}
-@keyframes sk-walk{from{transform:translateX(-24px);opacity:0}8%{opacity:1}92%{opacity:1}to{transform:translateX(140px);opacity:0}}
-.sk-step{animation:sk-bob .3s ease-in-out infinite alternate}@keyframes sk-bob{to{transform:translateY(-2px)}}
-.sk-leg{transform-origin:0 62px;animation:sk-leg .6s ease-in-out infinite alternate}.sk-leg.b{animation-delay:-.6s}
-@keyframes sk-leg{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+/* chair slip: rock back twice, drop out of sight, peek back up */
+.sk-slip{transform-origin:48px 80px;animation:sk-slip 4.2s both}
+@keyframes sk-slip{0%{transform:translateY(46px) rotate(0)}10%{transform:translateY(0) rotate(0)}18%{transform:translateY(0) rotate(-7deg)}26%{transform:translateY(0) rotate(0)}34%{transform:translateY(0) rotate(-10deg)}40%{transform:translateY(0) rotate(-5deg);animation-timing-function:ease-in}46%,62%{transform:translateY(54px) rotate(-14deg)}74%,88%{transform:translateY(16px) rotate(0)}100%{transform:translateY(54px) rotate(0)}}
+.sk-oops{transform-origin:70px 38px;animation:sk-oops 4.2s both}
+@keyframes sk-oops{0%,40%{transform:scale(0);opacity:0}46%{transform:scale(1.3);opacity:1}52%,80%{transform:scale(1);opacity:1}88%,100%{transform:scale(1);opacity:0}}
+.sk-stars{transform-origin:48px 52px;opacity:0;animation:sk-stars 4.2s linear both}
+@keyframes sk-stars{0%,46%{opacity:0;transform:rotate(0) scale(.4)}52%{opacity:1;transform:rotate(90deg) scale(1)}84%{opacity:1;transform:rotate(380deg) scale(1)}92%,100%{opacity:0;transform:rotate(420deg) scale(.6)}}
+/* coffee: lift the mug to the mouth, eyes closed while sipping */
+.sk-dip{animation:sk-dip 4.2s both}
+@keyframes sk-dip{0%,16%{transform:none}26%,68%{transform:translateY(12px)}78%,100%{transform:none}}
+.sk-cup{animation:sk-cup 4.2s both}
+@keyframes sk-cup{0%,16%{transform:translateY(16px)}30%,62%{transform:translateY(-17px)}76%,100%{transform:translateY(16px)}}
+.sk-shut{transform-origin:48px 30px;animation:sk-shut 4.2s both}
+@keyframes sk-shut{0%,30%{transform:none}34%,62%{transform:scaleY(.12)}66%,100%{transform:none}}
 .sk-steam{animation:sk-steam 1s ease-out infinite}.sk-steam.s1{animation-delay:.5s}
-@keyframes sk-steam{from{opacity:0;transform:translateY(4px)}50%{opacity:.7}to{opacity:0;transform:translateY(-6px)}}
-@media (max-width:1000px){.head-logo .skits{height:44px}}
+@keyframes sk-steam{from{opacity:0;transform:translateY(3px)}50%{opacity:.7}to{opacity:0;transform:translateY(-5px)}}
+/* wave hello */
+.sk-out-arm{animation:sk-out 4.2s both}
+@keyframes sk-out{0%,24%{opacity:1}28%,80%{opacity:0}84%,100%{opacity:1}}
+.sk-in-arm{opacity:0;animation:sk-up 4.2s both}
+@keyframes sk-up{0%,24%{opacity:0;transform:translateY(10px)}30%,80%{opacity:1;transform:none}84%,100%{opacity:0;transform:translateY(10px)}}
+.sk-wave{transform-origin:66px 52px;animation:sk-wave .5s 1.2s ease-in-out 5 alternate both}
+@keyframes sk-wave{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+.sk-hi{transform-origin:90px 28px;animation:sk-hi 4.2s both}
+@keyframes sk-hi{0%,22%{transform:scale(0);opacity:0}30%,84%{transform:scale(1);opacity:1}92%,100%{transform:scale(.6);opacity:0}}
+@media (max-width:1000px){.head-logo .skits{height:52px}}
 @media (prefers-reduced-motion:reduce){.skits{display:none}}
