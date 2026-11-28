@@ -8,10 +8,11 @@ import './gallery.css'
 // every photo in it; a photo opens full size. ?album=<slug> keeps the open album in the address.
 const albumFromUrl = () => typeof window === 'undefined' ? null : new URLSearchParams(location.search).get('album')
 
-export function Gallery() {
-  const [categories, setCategories] = useState([])
-  const [photos, setPhotos] = useState([])
-  const [loaded, setLoaded] = useState(false)
+export function Gallery({ initial }) {
+  // The server passes the albums in, so the page HTML already lists them (for search engines and a fast first paint)
+  const [categories, setCategories] = useState(initial?.categories || [])
+  const [photos, setPhotos] = useState(initial?.photos || [])
+  const [loaded, setLoaded] = useState(!!initial)
   const [album, setAlbum] = useState(null)
   const [lightboxIndex, setLightboxIndex] = useState(null)
   const ref = useLive()

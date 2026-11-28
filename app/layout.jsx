@@ -8,6 +8,17 @@ import '../src/water.css'
 import '../src/screens.css'
 import App from '../src/App.jsx'
 import { getSite, siteForPages } from '../src/server/settings.js'
+import { JsonLd, SITE_URL } from '../src/seo.jsx'
+
+// Who we are, for search engines: the company, its offices, phones and founders
+const org = s => ({
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE_URL + '/#org', name: 'Appzeto', legalName: s.legalName, url: SITE_URL, logo: SITE_URL + '/icon.svg',
+  email: s.email, telephone: s.phones?.[0]?.href?.replace('tel:', ''),
+  founder: [{ '@type': 'Person', name: 'Sumit Jaiswal' }, { '@type': 'Person', name: 'Vipin Aanjana' }],
+  address: String(s.address || '').split(/\n+/).filter(Boolean).map(line => ({ '@type': 'PostalAddress', streetAddress: line, addressLocality: 'Indore', addressRegion: 'Madhya Pradesh', addressCountry: 'IN' })),
+  contactPoint: (s.phones || []).map(p => ({ '@type': 'ContactPoint', telephone: p.href.replace('tel:', ''), contactType: 'sales', areaServed: 'IN', availableLanguage: ['en', 'hi'] })),
+})
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Appzeto', url: SITE_URL, publisher: { '@id': SITE_URL + '/#org' } }
 
 // Contact details come from admin › Settings; pages refresh when they're saved (and at least hourly)
 export const revalidate = 3600
@@ -17,6 +28,9 @@ export const metadata = {
   title: 'Appzeto | Websites, apps and ready-to-launch platforms',
   description: 'Appzeto designs and builds websites, mobile apps and food, taxi, quick commerce, pharmacy, home services, hotel and all-in-one apps from Indore.',
   icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: 'Appzeto', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image' },
 }
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#F3FAF8', colorScheme: 'light only' }
 
@@ -30,6 +44,6 @@ export default async function RootLayout({ children }) {
   const site = siteForPages(await getSite())
   return <html lang="en" suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{ __html: boot }} />{FONTS.map(f => <link key={f} rel="preload" as="font" type="font/woff2" href={`/fonts/${f}-normal.woff2`} crossOrigin="anonymous" />)}</head>
-    <body><div id="root"><App site={site}>{children}</App></div></body>
+    <body><JsonLd data={org(site)} /><JsonLd data={website} /><div id="root"><App site={site}>{children}</App></div></body>
   </html>
 }

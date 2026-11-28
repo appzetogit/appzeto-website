@@ -29,7 +29,7 @@ const founders = [
 const stack = ['React', 'Next.js', 'Node.js', 'MongoDB', 'Flutter', 'React Native', 'AWS', 'AI and ML']
 
 export default function About() {
-  const s = useSite(), hero = useLive(), stats = useRef(null), [go, setGo] = useState(false)
+  const s = useSite(), hero = useLive(), team = useLive(), stats = useRef(null), [go, setGo] = useState(false)
   const offices = String(s.address || '').split(/\n+/).filter(Boolean)
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setGo(true); io.disconnect() } }, { threshold: .4 })
@@ -73,6 +73,18 @@ export default function About() {
         <span className="ab2-mono" aria-hidden="true">{ini}</span>
         <div><h3>{n}</h3><p className="ab2-role">Co-founder and CEO</p><p>{d}</p></div>
       </article>)}</div>
+    </div></section>
+
+    <section className="ab2-team" ref={team}><div className="wrap">
+      <div className="ab2-team-head">
+        <div><p className="ab2-kicker">Our team</p><h2>The people who build it</h2></div>
+        <p>Developers, designers, testers and project managers, all under one roof in Indore. We plan together, ship together and celebrate every festival and every launch together. Each project gets looked after like it is our own.</p>
+      </div>
+      <figure className="ab2-team-photo">
+        <img src="/img/team.jpg" width="1040" height="780" loading="lazy" alt="The Appzeto team together at the Indore office, dressed in festive kurtas and sarees" />
+        <figcaption><span>The Appzeto family at our Indore office</span><Link className="btn btn-y" to="/apply-now">Join the team</Link></figcaption>
+        <ul className="ab2-team-tags" aria-hidden="true"><li className="g1">Developers</li><li className="g2">Designers</li><li className="g3">Testers</li><li className="g4">Project managers</li></ul>
+      </figure>
     </div></section>
 
     <section className="ab2-why"><div className="wrap ab2-why-in">

@@ -2,7 +2,8 @@ import Careers from '../../src/views/Careers.jsx'
 import { openList } from '../../src/server/openings.js'
 import { lifePhotos } from '../../src/server/gallery.js'
 
-export const metadata = { title: 'Appzeto | Careers', description: 'Open roles and internships at Appzeto in Indore. Build food delivery, taxi, quick commerce and AI apps used by businesses across India.' }
+import { seo } from '../../src/seo.jsx'
+export const metadata = seo({ path: '/apply-now', title: 'Careers at Appzeto: jobs and internships in Indore', description: 'Open roles and internships at Appzeto in Indore. Build food delivery, taxi, quick commerce and AI apps used by businesses across India, and apply in three quick steps.' })
 // Openings change from the admin; read them on each request
 export const dynamic = 'force-dynamic'
 

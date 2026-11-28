@@ -1,3 +1,4 @@
 import { Contact } from '../../src/views/Inner.jsx'
-export const metadata = { title: 'Appzeto | Contact' }
-export default function Page() { return <Contact /> }
+import { seo, JsonLd, crumbs } from '../../src/seo.jsx'
+export const metadata = seo({ path: '/contact', title: "Contact Appzeto: call, WhatsApp or visit us in Indore", description: "Talk to Appzeto about your website, app or platform. Call, message us on WhatsApp, email, or visit our offices in Indore, Madhya Pradesh." })
+export default function Page() { return <><JsonLd data={{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Appzeto', url: 'https://appzeto.com/contact' }} /><Contact /></> }

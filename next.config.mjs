@@ -18,7 +18,8 @@ export default {
       move('/services/mobile-apps', '/services/mobile-application'),
       move('/services/ai-solutions', '/services/ai-machine-learning'),
       move('/services/cloud-devops', '/services/devops-cloud'),
-      move('/services/custom-software', '/services/web-app'),
+      move('/services/custom-software', '/services'),
+      move('/services/web-app', '/services'),
       move('/services/cyber-security', '/services'),
       move('/services/ui-ux-design', '/services'),
       // No startup package any more: the ready-to-launch apps are the closest thing

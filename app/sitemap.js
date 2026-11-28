@@ -11,7 +11,6 @@ export default function sitemap() {
     ...products.map(p => page(p.path, .9)),
     page('/services', .8),
     ...allServices.map(v => page(`/services/${v.slug}`, .7)),
-    page('/services/web-app', .7),
     page('/projects', .7),
     page('/about', .7),
     page('/contact', .8),
