@@ -76,7 +76,7 @@ function Roles({ list }) {
       </li>)}</ul>
     </> : <div className="cr-empty">
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill={Y} stroke={I} strokeWidth="3" /><path d="M22 34l7 7 14-16" {...rd} stroke={I} strokeWidth="4" /></svg>
-      <div><h3>Introduce yourself anyway</h3><p>Tell us what you’re good at and attach your CV. When a role that fits you opens, you’ll be the first we call.</p></div>
+      <div><h3>Introduce yourself anyway</h3><p>Tell us what you’re good at and attach your CV. We keep it on file and get in touch when a role that fits you opens.</p></div>
       <button type="button" className="btn btn-y" onClick={() => pick('General application')}>Send your CV</button>
     </div>}
     <dialog ref={dlg} className="cr-sheet" onClose={() => setOpen(null)} onClick={e => e.target === dlg.current && setOpen(null)} aria-label={job?.title}>
