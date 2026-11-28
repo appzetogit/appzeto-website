@@ -20,6 +20,8 @@ export default {
       move('/services/cloud-devops', '/services/devops-cloud'),
       move('/services/custom-software', '/services/web-app'),
       move('/services/cyber-security', '/services'),
+      // No startup package any more: the ready-to-launch apps are the closest thing
+      ...["/startup-package", "/startup-packages", "/startup", "/packages", "/package", "/pricing", "/plans"].map(p => move(p, "/products")),
       move('/appzeto-multivendor', '/appzeto-all-in-one'),
       move('/appzeto-hospital', '/products'),
       move('/projects/:slug+', '/projects'),
