@@ -16,6 +16,10 @@ const cities = [
   { n: 'Hyderabad', t: 'Cyber park', x: 104.9, y: 201.1, side: 1, dy: -6 },
   { n: 'Bangalore', t: 'Startup valley', x: 95.9, y: 245.3, side: -1, dy: 14 },
 ]
+// More partner cities. They light up one after another: a route draws from Indore and the name pops up.
+const ll = (n, lon, lat) => ({ n, x: +((lon - 68) * 10).toFixed(1), y: +((37.5 - lat) * 10).toFixed(1) })
+const more = [ll('Jaipur', 75.79, 26.91), ll('Kolkata', 88.36, 22.57), ll('Ahmedabad', 72.57, 23.02), ll('Chennai', 80.27, 13.08), ll('Lucknow', 80.95, 26.85), ll('Kochi', 76.27, 9.93), ll('Chandigarh', 76.78, 30.73), ll('Bhubaneswar', 85.82, 20.3), ll('Surat', 72.83, 21.17), ll('Guwahati', 91.74, 26.14), ll('Nagpur', 79.09, 21.15), ll('Patna', 85.14, 25.59), ll('Goa', 73.83, 15.49), ll('Visakhapatnam', 83.22, 17.69), ll('Bhopal', 77.41, 23.26), ll('Raipur', 81.63, 21.25)]
+const SPOT = 1700
 const VB = { x: -78, y: -12, w: 388, h: 318 }
 const pct = (x, y) => ({ left: `${((x - VB.x) / VB.w) * 100}%`, top: `${((y - VB.y) / VB.h) * 100}%` })
 const route = c => `M${HQ[0]} ${HQ[1]}Q${(HQ[0] + c.x) / 2 + 14} ${(HQ[1] + c.y) / 2 - 16} ${c.x} ${c.y}`
@@ -37,11 +41,18 @@ export function Count({ to, suf, go }) {
 }
 
 export default function Network({ join = true }) {
-  const ref = useLive(), svg = useRef(null), seen = useRef(false), [go, setGo] = useState(false)
+  const ref = useLive(), svg = useRef(null), seen = useRef(false), [go, setGo] = useState(false), [spot, setSpot] = useState(-1)
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen.current) { seen.current = true; setGo(true) } }, { threshold: .3 })
     io.observe(ref.current); return () => io.disconnect()
   }, [])
+  // Spotlight one extra city at a time while the section is on screen
+  useEffect(() => {
+    if (!go || reduced()) return
+    let k = 0; const t = setInterval(() => { if (!document.hidden && ref.current?.classList.contains('live')) setSpot(k++ % more.length) }, SPOT)
+    return () => clearInterval(t)
+  }, [go])
+  const sp = more[spot]
   // The rockets (SVG animation) only fly while the map is on screen, and never with reduced motion
   useEffect(() => {
     const s = svg.current; if (reduced()) { s.pauseAnimations(); return }
@@ -61,6 +72,8 @@ export default function Network({ join = true }) {
         <path d={INDIA} transform="translate(5 5)" fill="#06282A" />
         <path d={INDIA} fill="#06A4A5" stroke="#06282A" strokeWidth="2.400" strokeLinejoin="round" />
         {cities.filter(c => !c.hq).map((c, i) => <path key={c.n} className="nw-route" style={{ animationDelay: `${.5 + i * .25}s` }} pathLength="1" d={route(c)} fill="none" stroke="#FAFD0F" strokeWidth="2" strokeDasharray=".02 .02" />)}
+        {more.map((c, i) => <g key={c.n} transform={`translate(${c.x} ${c.y})`}><circle className={`nw-dot${spot === i ? ' on' : ''}`} style={{ animationDelay: `${1.2 + i * .06}s` }} r="3.200" fill="#FAFD0F" stroke="#06282A" strokeWidth="1.600" /></g>)}
+        {sp && <g key={'s' + spot}><path className="nw-spot-route" pathLength="1" d={route(sp)} fill="none" stroke="#06282A" strokeWidth="2.200" strokeLinecap="round" strokeDasharray="1 1" /><circle className="nw-spot-ring" cx={sp.x} cy={sp.y} r="7" fill="none" stroke="#06282A" strokeWidth="2" /></g>}
         {cities.map((c, i) => <g key={c.n}>
           <path className="nw-lead" style={{ animationDelay: `${.35 + i * .25}s` }} d={`M${c.x} ${c.y}L${c.x + c.side * 22} ${c.y + c.dy}`} stroke="#06282A" strokeWidth="1.600" strokeDasharray="2 2.500" />
           <g transform={`translate(${c.x} ${c.y})`}><circle className="nw-ring" style={{ animationDelay: `${i * .3}s` }} r={c.hq ? 9 : 6} fill="none" stroke={c.hq ? '#FAFD0F' : '#06282A'} strokeWidth="2" />
@@ -73,6 +86,7 @@ export default function Network({ join = true }) {
             <g transform="scale(1.25)"><Rocket /></g></g> })}
       </svg>
       {cities.map((c, i) => <span key={c.n} className={`nw-tag ${c.side < 0 ? 'l' : 'r'}${c.hq ? ' hq' : ''}`} style={{ ...pct(c.x + c.side * 22, c.y + c.dy), animationDelay: `${.45 + i * .25}s` }}><b>{c.n}</b> <i>{c.t}</i></span>)}
+      {sp && <span key={'t' + spot} className="nw-spot" style={pct(sp.x, sp.y)}><b>{sp.n}</b> <i>Partner city</i></span>}
     </div></div>
   </div></section>
 }
