@@ -108,3 +108,11 @@ export function toOid(id) {
     return null
   }
 }
+
+// A handful of real team photos (uploaded in admin › Gallery) for the Careers page
+export async function lifePhotos(n = 10) {
+  try {
+    const rows = await (await gallery()).find({ imageUrl: { $regex: '^/uploads/' } }, { projection: { title: 1, imageUrl: 1 } }).sort({ createdAt: -1 }).limit(n).toArray()
+    return rows.map(r => ({ title: String(r.title || 'Life at Appzeto'), src: r.imageUrl }))
+  } catch { return [] }
+}

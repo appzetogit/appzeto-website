@@ -1,7 +1,8 @@
-import { Careers } from '../../src/views/Inner.jsx'
+import Careers from '../../src/views/Careers.jsx'
 import { openList } from '../../src/server/openings.js'
+import { lifePhotos } from '../../src/server/gallery.js'
 
-export const metadata = { title: 'Appzeto | Careers' }
+export const metadata = { title: 'Appzeto | Careers', description: 'Open roles and internships at Appzeto in Indore. Build food delivery, taxi, quick commerce and AI apps used by businesses across India.' }
 // Openings change from the admin; read them on each request
 export const dynamic = 'force-dynamic'
 
@@ -17,10 +18,18 @@ const posting = o => ({
   ...(o.skills.length ? { skills: o.skills.join(', ') } : {}),
 })
 
-export default async function Page() {
-  const openings = await openList()
+// Local preview only: /apply-now?demo=1 shows two sample roles so the layout can be checked
+const demo = [
+  { id: 'd1', title: 'React Native Developer', department: 'Mobile', type: 'Full-time', experience: '1 to 3 years', location: 'Indore', salary: '', openings: 2, skills: ['React Native', 'JavaScript', 'REST APIs'], summary: 'Build and ship features in our delivery and ride apps.', responsibilities: ['Build new screens and features', 'Fix bugs and improve speed'], requirements: ['A published app or solid project', 'Good JavaScript'], posted: Date.now() },
+  { id: 'd2', title: 'UI Design Intern', department: 'Design', type: 'Internship', experience: 'Fresher', location: 'Indore', salary: '', openings: 1, skills: ['Figma'], summary: '', responsibilities: [], requirements: [], posted: Date.now() },
+]
+
+export default async function Page({ searchParams }) {
+  const q = await searchParams
+  const [real, photos] = await Promise.all([openList(), lifePhotos()])
+  const openings = process.env.NODE_ENV !== 'production' && q?.demo ? demo : real
   return <>
-    {openings.map(o => <script key={o.id} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(posting(o)).replace(/</g, '\\u003c') }} />)}
-    <Careers openings={openings} />
+    {real.map(o => <script key={o.id} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(posting(o)).replace(/</g, '\u003c') }} />)}
+    <Careers openings={openings} photos={photos} />
   </>
 }
