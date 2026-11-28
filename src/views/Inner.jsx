@@ -284,7 +284,7 @@ export function About() {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen.current) { seen.current = true; setGo(true) } }, { threshold: .4 })
     io.observe(nums.current); return () => io.disconnect()
   }, [])
-  const counts = [[products.length, '', 'Platforms ready to launch'], [allServices.length, '', 'Services we offer'], [steps.length, '', 'Steps from idea to launch'], [offices, '', offices === 1 ? 'Office in Indore' : 'Offices in Indore']]
+  const counts = [[2, 'k+', 'Successful projects'], [products.length, '', 'Platforms ready to launch'], [allServices.length, '', 'Services we offer'], [offices, '', offices === 1 ? 'Office in Indore' : 'Offices in Indore']]
   return <><Top title="About us" text="Appzeto is a technology company in Indore. We build websites, mobile apps and AI features, and platforms that are ready to launch." screen="super" letter="A" tone="top-food top-sm">
       <div className="row"><Link className="btn btn-y" to="/projects">See our work</Link><Link className="txt" to="/contact">Tell us your idea</Link></div></Top>
     <section className="ab-sec ab-intro" ref={nums}><div className="wrap">
