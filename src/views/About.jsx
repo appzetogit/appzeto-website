@@ -46,10 +46,10 @@ export default function About() {
           <div className="ab2-cta"><Link className="btn btn-y" to="/contact">Tell us your idea</Link><Link className="ab2-link" to="/projects">See our work</Link></div>
         </div>
         <figure className="ab2-photo">
-          <div className="ab2-frame"><img src="/img/founders.jpg" width="640" height="640" alt="Sumit Jaiswal and Vipin Aanjana, Appzeto's founders, at the Appzeto office reception" /></div>
+          <div className="ab2-frame"><img src="/img/founders.jpg" width="640" height="640" alt="Appzeto's founders at the office reception: Vipin Aanjana on the left and Sumit Jaiswal on the right" /></div>
           <figcaption>Our founders at the Indore office</figcaption>
-          <span className="ab2-sticker s1">Sumit Jaiswal<small>Co-founder and CEO</small></span>
-          <span className="ab2-sticker s2">Vipin Aanjana<small>Co-founder and CEO</small></span>
+          <span className="ab2-sticker s1">Vipin Aanjana<small>Co-founder and CEO</small></span>
+          <span className="ab2-sticker s2">Sumit Jaiswal<small>Co-founder and CEO</small></span>
         </figure>
       </div>
       <dl className="ab2-stats" ref={stats}>{counts.map(([v, suf, l]) => <div key={l}><dt><Count to={v} suf={suf} go={go} /></dt><dd>{l}</dd></div>)}</dl>

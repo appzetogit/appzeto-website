@@ -21,7 +21,7 @@
 .ab2-photo figcaption{margin-top:18px;text-align:center;font:italic 700 16px var(--serif);color:#D6E6E6}
 .ab2-sticker{position:absolute;padding:8px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--yellow);color:var(--ink);font:800 16px/1.15 var(--head);box-shadow:3px 3px 0 var(--ink)}
 .ab2-sticker small{display:block;font:italic 700 12px var(--serif)}
-.ab2-sticker.s1{left:-18px;top:18%;rotate:-6deg}.ab2-sticker.s2{right:-18px;top:58%;rotate:5deg;background:#fff}
+.ab2-sticker.s1{left:-14px;bottom:58px;rotate:-4deg}.ab2-sticker.s2{right:-14px;bottom:58px;rotate:4deg;background:#fff}
 .ab2-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:48px 0 0;border-top:2px solid rgba(255,255,255,.18)}
 .ab2-stats>div{padding:26px 24px 30px;border-left:2px solid rgba(255,255,255,.18)}.ab2-stats>div:first-child{border-left:0;padding-left:0}
 .ab2-stats dt{font:800 clamp(38px,4.4vw,58px)/1 var(--head);color:var(--yellow);font-variant-numeric:tabular-nums}
@@ -94,7 +94,7 @@
 }
 @media (max-width:640px){
   .ab2-hero{padding-top:36px}.ab2-hero-copy{text-align:center}.ab2-cta{justify-content:center}.ab2-lead{font-size:18px}
-  .ab2-photo{width:min(300px,86%)}.ab2-sticker{font-size:13px;padding:6px 10px}.ab2-sticker.s1{left:-14px}.ab2-sticker.s2{right:-14px}
+  .ab2-photo{width:min(300px,86%)}.ab2-sticker{font-size:13px;padding:6px 10px}.ab2-sticker.s1{left:-10px;bottom:50px}.ab2-sticker.s2{right:-10px;bottom:50px}
   .ab2-stats{margin-top:28px}.ab2-stats>div{padding:18px 14px}.ab2-stats>div:nth-child(odd){padding-left:0}.ab2-stats dd{font-size:14px}
   .ab2-who,.ab2-founders,.ab2-why,.ab2-mission{padding:48px 0}
   .ab2-sechead{text-align:center;margin-inline:auto;margin-bottom:28px}
