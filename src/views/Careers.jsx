@@ -225,7 +225,7 @@ export default function Careers({ openings = [], photos = [] }) {
       <ol className="cr-track">{steps.map(([t, d], i) => <li key={t} style={{ '--i': i }}><span aria-hidden="true">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
     </div></section>
 
-    {photos.length > 0 && <section className="cr-life"><div className="wrap cr-life-head"><div className="cr-head"><p className="cr-kicker">Life at Appzeto</p><h2>Festivals, birthdays and everything between</h2></div><Link className="cr-link dark" to="/gallery">See the gallery</Link></div>
+    {photos.length > 0 && <section className="cr-life"><div className="wrap cr-life-head"><div className="cr-head"><p className="cr-kicker">Life at Appzeto</p><h2>Festivals, birthdays and everything between</h2></div><Link className="cr-link dark" to="/gallery">See more of life at Appzeto</Link></div>
       <div className="cr-reel" aria-label="Photos from life at Appzeto"><div className="cr-reel-run">{[0, 1].map(k => <ul key={k} aria-hidden={k ? 'true' : undefined}>{photos.map((p, i) => <li key={p.src + k} style={{ '--r': `${(i % 3 - 1) * 2.5}deg` }}><img src={p.src} alt={k ? '' : p.title} loading="lazy" /><span>{p.title}</span></li>)}</ul>)}</div></div>
     </section>}
 

@@ -605,3 +605,6 @@ a.tr-rating:hover{transform:translate(-2px,-2px)}
 @media (max-width:1000px){.ab-vals.ab-vals{grid-template-columns:1fr 1fr}.ab-mission-in{grid-template-columns:1fr;gap:36px}}
 @media (max-width:640px){.ab-sec,.nw.nw-tight{padding:48px 0}.ab-vals.ab-vals{grid-template-columns:1fr}.ab-intro .ab-nums{margin-top:32px}.ab-head{text-align:center;margin-inline:auto}.ab-head .nw-eyebrow{justify-content:center}.ab-mission-in>div:first-child{text-align:center}.ab-mission .nw-eyebrow{justify-content:center}.ab-pull{text-align:left}.ab-scale{padding:24px 18px}.ab-story-in .prose{text-align:center}}
 @media (max-width:640px){.ab-vals.ab-vals{gap:14px}.ab-vals.ab-vals li{display:grid;grid-template-columns:48px 1fr;gap:2px 14px;align-items:start;padding:16px 16px 16px 14px;text-align:left}.ab-vals.ab-vals svg{width:48px;height:48px;margin:0;grid-row:span 2;padding:6px}.ab-vals.ab-vals h3{font-size:19px;margin:2px 0 0}.ab-vals.ab-vals p{font-size:15px}}
+/* Header stays on one line on smaller laptops */
+.head-nav a,.head .btn-sm{white-space:nowrap}
+@media (min-width:1001px) and (max-width:1180px){.head-in{gap:16px}.head-nav{gap:0}.head-nav a{font-size:16px;padding:9px 10px}.head .btn-sm{font-size:16px;padding-inline:14px}}
