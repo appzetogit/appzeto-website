@@ -51,7 +51,7 @@ function Footer() {
   const social = Object.entries(s.social).filter(([, v]) => v)
   return <footer className="foot"><div className="wrap">
     <div className="ft-top">
-      <p className="ft-big">Got an idea at 2 am? Send it now. We’ll get back to you as soon as we can.</p>
+      <p className="ft-big">Got an idea at 2 am? Send it now. We’re quick to reply.</p>
       <div className="foot-sleep" aria-hidden="true"><Phone off><path d="M66 78q6 6 12 0M98 78q6 6 12 0" fill="none" stroke="#33A77A" strokeWidth="3" strokeLinecap="round" /><path d="M82 94h13" stroke="#33A77A" strokeWidth="3" strokeLinecap="round" /></Phone><span className="zz z1" /><span className="zz z2" /></div>
     </div>
     <ul className="ft-reach">{s.phones.map(p => <li key={p.href}><a href={p.href}><Ico d={CALL} />{p.label}</a></li>)}{waLink && <li className="ft-wa"><a href={waLink} target="_blank" rel="noopener noreferrer"><WaIcon />WhatsApp</a></li>}<li className="ft-mail"><a href={`mailto:${s.email}`}><Ico d={MAIL} />{s.email}</a></li></ul>
