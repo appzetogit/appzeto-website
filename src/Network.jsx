@@ -40,7 +40,7 @@ export function Count({ to, suf, go }) {
   return <>{n}{suf}</>
 }
 
-export default function Network({ join = true }) {
+export default function Network({ join = true, tight }) {
   const ref = useLive(), svg = useRef(null), seen = useRef(false), [go, setGo] = useState(false), [spot, setSpot] = useState(-1)
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen.current) { seen.current = true; setGo(true) } }, { threshold: .3 })
@@ -59,7 +59,7 @@ export default function Network({ join = true }) {
     const io = new IntersectionObserver(([e]) => e.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations())
     io.observe(s); return () => io.disconnect()
   }, [])
-  return <section className="nw" ref={ref}><div className="wrap nw-grid">
+  return <section className={`nw${tight ? ' nw-tight' : ''}`} ref={ref}><div className="wrap nw-grid">
     <div className="nw-copy">
       <p className="nw-eyebrow">Across India</p>
       <h2 className="h-xl">Appzeto <span className="nw-out">partners</span></h2>

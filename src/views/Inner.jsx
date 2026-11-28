@@ -250,11 +250,19 @@ export function How({ title = 'How an idea gets its screen' }) {
 }
 
 const ico = { rd: { fill: 'none', stroke: '#06282A', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' } }
-const values = [
-  ['A sentence is enough', 'Bring a full spec or one line on a napkin. We help shape the rest.', <><path d="M10 34V12a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H18z" {...ico.rd} /><path d="M17 16h14M17 22h9" {...ico.rd} /></>],
-  ['Sketch before colour', 'Structure first, then screens, so nobody pays for pixels twice.', <><path d="M12 36l3-10L31 10l7 7-16 16z" {...ico.rd} /><path d="M27 14l7 7" {...ico.rd} /></>],
-  ['Break it before you do', 'We test every build on real phones before it goes near the stores.', <><circle cx="21" cy="21" r="11" {...ico.rd} /><path d="M29 29l9 9M16 21l4 4 7-8" {...ico.rd} /></>],
-  ['We stay after launch', 'Updates, fixes and new features once your users arrive.', <><path d="M24 40s-14-8-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 11-14 19-14 19z" {...ico.rd} /></>],
+// Reasons to pick us, adapted from the old appzeto.com About page
+const why = [
+  ['Fresh thinking', 'Practical, forward-looking ideas for the problem in front of you.', <><path d="M24 8a11 11 0 0 0-6 20v4h12v-4a11 11 0 0 0-6-20z" {...ico.rd} /><path d="M19 38h10" {...ico.rd} /></>],
+  ['Easy to customise', 'Solutions shaped around how your business already works.', <><path d="M12 14h24M12 24h24M12 34h24" {...ico.rd} /><circle cx="18" cy="14" r="3.500" {...ico.rd} /><circle cx="30" cy="24" r="3.500" {...ico.rd} /><circle cx="22" cy="34" r="3.500" {...ico.rd} /></>],
+  ['Support around the clock', 'We are here to keep your product running smoothly.', <><path d="M12 28v-4a12 12 0 0 1 24 0v4" {...ico.rd} /><path d="M10 26h5v10h-5zM33 26h5v10h-5z" {...ico.rd} /></>],
+  ['Speed first', 'Built to load fast, run efficiently and grow with you.', <><path d="M26 6L12 27h11l-3 15 16-23H25z" {...ico.rd} /></>],
+  ['Strong security', 'Careful protection for your data and your users.', <><path d="M24 6l14 5v11c0 9-6 16-14 20-8-4-14-11-14-20V11z" {...ico.rd} /><path d="M18 24l4 4 8-9" {...ico.rd} /></>],
+  ['Clean code', 'Readable, well-tested code that is easy to maintain.', <><path d="M17 15l-9 9 9 9M31 15l9 9-9 9M27 11l-6 26" {...ico.rd} /></>],
+]
+const scale = [
+  ['Expert engineering', 'Experienced developers who write clean, efficient and maintainable code.'],
+  ['Focused on results', 'We watch the numbers that matter: user retention, load times and conversions.'],
+  ['Tested and supported', 'Rigorous testing before launch, and support after it, so your product keeps working.'],
 ]
 const founders = [
   ['Sumit Jaiswal', 'Co-founder and CEO', 'Sumit keeps Appzeto close to its customers. He listens for the business problem behind each request and makes sure what we build helps that business grow.'],
@@ -262,7 +270,7 @@ const founders = [
 ]
 function Founders() {
   const ref = useLive()
-  return <section className="sec founders" ref={ref}><div className="wrap fd-in">
+  return <section className="ab-sec founders" ref={ref}><div className="wrap fd-in">
     <figure className="fd-photo"><img src="/img/founders.jpg" width="640" height="640" loading="lazy" alt="Sumit Jaiswal and Vipin Aanjana, Appzeto's founders, at the Appzeto office reception" /><figcaption>At the Appzeto office, Indore</figcaption></figure>
     <div><p className="nw-eyebrow">Meet our founders</p><h2 className="h-xl">The two people behind Appzeto</h2>
       <p className="lead">Appzeto is led by its two founders. Together they set the standard for how we work: honest advice, careful building and support that continues after launch.</p>
@@ -277,20 +285,31 @@ export function About() {
     io.observe(nums.current); return () => io.disconnect()
   }, [])
   const counts = [[products.length, '', 'Platforms ready to launch'], [allServices.length, '', 'Services we offer'], [steps.length, '', 'Steps from idea to launch'], [offices, '', offices === 1 ? 'Office in Indore' : 'Offices in Indore']]
-  return <><Top title="We put ideas on screens" text="Appzeto is a technology company in Indore. We build websites, mobile apps and AI features, and platforms that are ready to launch." screen="super" letter="A" tone="top-food">
+  return <><Top title="About us" text="Appzeto is a technology company in Indore. We build websites, mobile apps and AI features, and platforms that are ready to launch." screen="super" letter="A" tone="top-food top-sm">
       <div className="row"><Link className="btn btn-y" to="/projects">See our work</Link><Link className="txt" to="/contact">Tell us your idea</Link></div></Top>
-    <section className="sec ab-nums-sec" ref={nums}><div className="wrap"><dl className="nw-stats ab-nums">{counts.map(([v, suf, l]) => <div key={l}><dt><Count to={v} suf={suf} go={go} /></dt><dd>{l}</dd></div>)}</dl></div></section>
-    <section className="sec ab-story"><div className="wrap ab-story-in">
-      <blockquote className="ab-quote"><p>Our name starts inside a phone because most of our work ends up there.</p></blockquote>
-      <div className="prose"><p className="nw-eyebrow">Our story</p><p>Businesses come to us with everything from a sentence to a full specification. We work through the same seven steps either way, and stay to look after what we launch.</p><p>We build mostly with React, Next.js, Node.js, MongoDB, Flutter and AWS.</p><p>Appzeto is a brand of {s.legalName}.</p></div>
+    <section className="ab-sec ab-intro" ref={nums}><div className="wrap">
+      <div className="ab-story-in">
+        <blockquote className="ab-quote"><p>We don’t try to impress with design. We build trust with clarity.</p></blockquote>
+        <div className="prose"><p className="nw-eyebrow">We are Appzeto</p>
+          <p>Appzeto is a technology company that helps businesses grow with digital products. We build websites, mobile apps, and AI and machine learning features, along with platforms that are ready to launch.</p>
+          <p>We don’t just build software; we build systems that keep working. Reliability, room to grow and people-first design are at the centre of everything we make.</p>
+          <p className="ab-legal">Appzeto is a brand of {s.legalName}.</p></div>
+      </div>
+      <dl className="nw-stats ab-nums">{counts.map(([v, suf, l]) => <div key={l}><dt><Count to={v} suf={suf} go={go} /></dt><dd>{l}</dd></div>)}</dl>
     </div></section>
     <Founders />
-    <section className="sec sec-t"><div className="wrap"><p className="nw-eyebrow">How we work</p><h2 className="h-xl ab-vals-h">Four promises</h2>
-      <ul className="ab-vals">{values.map(([t, d, icon], i) => <li key={t} className={`ab-v${i}`}><svg viewBox="0 0 48 48" aria-hidden="true">{icon}</svg><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    <section className="ab-sec sec-t"><div className="wrap"><div className="ab-head"><p className="nw-eyebrow">Why choose us</p><h2 className="h-xl">Technical skill with business sense</h2><p className="lead">We combine both to deliver solutions that actually work.</p></div>
+      <ul className="ab-vals">{why.map(([t, d, icon], i) => <li key={t} className={`ab-v${i % 4}`}><svg viewBox="0 0 48 48" aria-hidden="true">{icon}</svg><h3>{t}</h3><p>{d}</p></li>)}</ul>
     </div></section>
-    <How title="The seven steps" />
+    <section className="ab-sec ab-mission"><div className="wrap ab-mission-in">
+      <div><p className="nw-eyebrow">Our mission</p><h2 className="h-xl">Future-ready tech for growing businesses</h2>
+        <p className="lead">We close the gap between complex technology and real business growth. Using AI, cloud computing and people-first design, we turn ambitious ideas into products that are reliable and ready to scale.</p>
+        <blockquote className="ab-pull">“Technology is the catalyst, but people are the drivers. We combine both to deliver work that matters.”</blockquote></div>
+      <div className="ab-scale"><h3>We help startups scale faster and smarter</h3><p>From a first version to large business systems, every milestone gets the same care and quality.</p>
+        <ol>{scale.map(([t, d], i) => <li key={t}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><div><b>{t}</b><p>{d}</p></div></li>)}</ol></div>
+    </div></section>
     <div className="ticker work-stack" aria-label={'Built with ' + stack.join(', ')}><div className="tick-run">{[0, 1, 2].map(k => <ul key={k} aria-hidden="true">{stack.map(t => <li key={t}>{t}<b>/</b></li>)}</ul>)}</div></div>
-    <Network />
+    <Network tight />
     <Cta t="Come and say hello" /></>
 }
 export const Contact = () => <ContactBlock h1 />
