@@ -250,6 +250,9 @@ html:not(.js) .open,html.seen .open{display:none}
 .sh.quick .sh-panel{animation-delay:0ms}.sh.quick .sh-svg{animation-delay:120ms}
 .sh.quick .ln>span{animation-delay:calc(60ms + var(--n)*90ms)}
 .sh.quick .tagl{animation-delay:380ms}.sh.quick .sh-copy .row,.sh.quick .sh-sub,.sh.quick .tabs{animation-delay:460ms}
+/* A refresh skips the opening (html.seen), so the hero uses the quick timings too */
+html.seen .sh .sh-panel{animation-delay:0ms}html.seen .sh .sh-svg{animation-delay:120ms}html.seen .sh .ln>span{animation-delay:calc(60ms + var(--n)*90ms)}
+html.seen .sh .tagl{animation-delay:380ms}html.seen .sh .sh-copy .row,html.seen .sh .sh-sub,html.seen .sh .tabs{animation-delay:460ms}
 
 /* Below-the-fold sections skip layout and paint until they come near the screen, so the
    first load and the opening only pay for what is visible. Only sections with nothing
