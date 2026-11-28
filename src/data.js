@@ -1,3 +1,4 @@
+import { serviceDetails } from './serviceDetails.js'
 export const products = [
   {
     id: 'food', letter: 'F', path: '/appzeto-food', name: 'Appzeto Food', short: 'Food',
@@ -83,7 +84,7 @@ export const services = [
   { slug: 'mobile-application', name: 'Mobile apps', line: 'One app for Android and iOS.', text: 'We use Flutter and React Native to build apps that feel at home on both Android and iOS.', features: ['iOS and Android', 'Native performance', 'User-centred design', 'App store optimisation'] },
   { slug: 'ai-machine-learning', name: 'AI and machine learning', line: 'Software that reads, predicts and replies.', text: 'Recommendation engines, language processing and computer vision, built into the way you already work.', features: ['Predictive analytics', 'Natural language processing', 'Computer vision', 'Automated workflows'] },
   { slug: 'devops-cloud', name: 'DevOps and cloud', line: 'Releases and servers without the drama.', text: 'Automated pipelines and managed infrastructure on AWS, Azure or GCP.', features: ['CI/CD pipelines', 'Docker and Kubernetes', 'Cloud migration', 'Infrastructure as code'] },
-  { slug: 'ui-ux-design', name: 'UI/UX design', line: 'Research first, then screens.', text: 'We research, sketch and test with users before we settle on an interface.', features: ['User research', 'Wireframing', 'Prototyping', 'Visual identity'] },
+  { slug: 'blockchain', name: 'Blockchain', line: 'Smart contracts, wallets and records nobody can quietly change.', text: '', features: [] },
 ]
 export const moreServices = [
   { slug: 'maintenance', name: 'Maintenance and support', line: 'Updates, monitoring and fixes after launch.', text: 'Software needs regular updates and monitoring. We keep yours secure, current and running well.', features: ['Security updates', 'Performance monitoring', 'Bug fixes'] },
@@ -92,6 +93,8 @@ export const moreServices = [
   { slug: 'logo-design', name: 'Logo design', line: 'A mark people can draw from memory.', text: 'We design a distinctive logo and give you every format you need to use it.', features: ['Unique identity', 'Versatile formats', 'Brand consistency'] },
   { slug: 'graphic-design', name: 'Graphic design', line: 'Social posts, print and illustration.', text: 'Graphics for social media and print that look like they come from the same company.', features: ['Brand assets', 'Creative illustrations', 'Marketing collateral'] },
 ]
+// Fuller page content lives in serviceDetails.js
+for (const v of [...services, ...moreServices]) { const d = serviceDetails[v.slug]; if (d) Object.assign(v, d, { items: d.features, features: d.features.map(f => f[0]) }) }
 export const allServices = [...services, ...moreServices]
 
 export const steps = [

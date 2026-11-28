@@ -81,22 +81,30 @@ export function Products() {
 }
 export function Services() {
   const ref = useLive(), more = useLive()
-  return <><Top title="What we make" text="Five things we do most, and five that keep them going." screen="mobile-application" tone="top-food">
+  return <><Top title="What we make" text="Five things we build most, and five that keep them growing after launch." screen="mobile-application" tone="top-food top-sm">
       <nav className="jump" aria-label="Services">{services.map(v => <Link key={v.slug} className="btn" to={`/services/${v.slug}`}>{v.name}</Link>)}</nav></Top>
     <section className="sec" ref={ref}><div className="wrap svc-cards">{services.map((v, i) => <Link key={v.slug} to={`/services/${v.slug}`} className={`svc-card svc-c${i % 4}`}>
       <span className="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
       <Phone name={v.slug} />
-      <div><h2>{v.name}</h2><p>{v.text}</p><ul className="chips">{v.features.map(f => <li key={f}>{f}</li>)}</ul><span className="go">Explore {v.name === 'AI and machine learning' ? 'AI and ML' : v.name.toLowerCase()}</span></div>
+      <div><h2>{v.name}</h2><p>{v.text}</p>{v.about && <p className="svc-more">{v.about[0]}</p>}<ul className="chips">{v.features.map(f => <li key={f}>{f}</li>)}</ul><span className="go">Explore {v.name === 'AI and machine learning' ? 'AI and ML' : v.name.toLowerCase()}</span></div>
     </Link>)}</div></section>
-    <section className="sec sec-t" ref={more}><div className="wrap"><h2 className="h-l">And to keep it going</h2><ul className="more-cards">{moreServices.map(v => <li key={v.slug}><Link to={`/services/${v.slug}`}><Phone name={v.slug} /><span><b>{v.name}</b><span>{v.line}</span></span></Link></li>)}</ul></div></section>
+    <section className="sec sec-t" ref={more}><div className="wrap"><h2 className="h-l">And to keep it growing</h2><ul className="more-cards">{moreServices.map(v => <li key={v.slug}><Link to={`/services/${v.slug}`}><Phone name={v.slug} /><span><b>{v.name}</b><span>{v.text || v.line}</span></span></Link></li>)}</ul></div></section>
     <Cta t="Not sure which one you need?" /></>
 }
 export function Service({ slug }) {
   const v = allServices.find(x => x.slug === slug)
   if (!v) return <NotFound />
   const i = allServices.indexOf(v), next = allServices[(i + 1) % allServices.length]
-  return <><Top title={v.name} text={v.line} screen={v.slug} tone="top-food"><div className="row"><Link className="btn btn-y" to="/contact">Tell us your idea</Link></div></Top>
-    <section className="sec"><div className="wrap two"><p className="big-text">{v.text}</p><ul className="ticks">{v.features.map(f => <li key={f}>{f}</li>)}</ul></div></section>
+  return <><Top title={v.name} text={v.line} screen={v.slug} tone="top-food top-sm"><div className="row"><Link className="btn btn-y" to="/contact">Tell us your idea</Link></div></Top>
+    <section className="sec"><div className="wrap two"><p className="big-text">{v.text}</p><div className="prose sv-about">{(v.about || []).map(p => <p key={p.slice(0, 20)}>{p}</p>)}</div></div></section>
+    {v.items && <section className="sec sec-t"><div className="wrap"><p className="nw-eyebrow">What you get</p><h2 className="h-l">Included in the work</h2>
+      <ul className="sv-items">{v.items.map(([t, d], k) => <li key={t} className={`sv-i${k % 3}`}><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>}
+    {v.steps && <section className="sec"><div className="wrap"><p className="nw-eyebrow">How we do it</p><h2 className="h-l">Four steps</h2>
+      <ol className="sv-steps">{v.steps.map(([t, d], k) => <li key={t}><span aria-hidden="true">{String(k + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}</ol></div></section>}
+    {v.tools && <section className="sec sec-t"><div className="wrap two"><div><p className="nw-eyebrow">Tools we use</p><ul className="chips sv-tools">{v.tools.map(t => <li key={t}>{t}</li>)}</ul></div><div><p className="nw-eyebrow">A good fit for</p><ul className="ticks">{v.good.map(g => <li key={g}>{g}</li>)}</ul></div></div></section>}
+    {v.faqs && <section className="sec"><div className="wrap"><p className="nw-eyebrow">Questions</p><h2 className="h-l">Asked often</h2>
+      <div className="sv-faq">{v.faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>}
+    <Cta t={`Talk to us about ${v.name.toLowerCase()}`} />
     <section className="sec sec-t"><div className="wrap"><Link className="nextlink" to={`/services/${next.slug}`}><span>Next</span><b>{next.name}</b></Link></div></section></>
 }
 function ClientPhone({ app }) {
@@ -248,6 +256,19 @@ const values = [
   ['Break it before you do', 'We test every build on real phones before it goes near the stores.', <><circle cx="21" cy="21" r="11" {...ico.rd} /><path d="M29 29l9 9M16 21l4 4 7-8" {...ico.rd} /></>],
   ['We stay after launch', 'Updates, fixes and new features once your users arrive.', <><path d="M24 40s-14-8-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 11-14 19-14 19z" {...ico.rd} /></>],
 ]
+const founders = [
+  ['Sumit Jaiswal', 'Co-founder and CEO', 'Sumit keeps Appzeto close to its customers. He listens for the business problem behind each request and makes sure what we build helps that business grow.'],
+  ['Vipin Aanjana', 'Co-founder and CEO', 'Vipin turns big plans into steady, practical delivery. He keeps the team focused on quality, clear communication and looking after products long after launch.'],
+]
+function Founders() {
+  const ref = useLive()
+  return <section className="sec founders" ref={ref}><div className="wrap fd-in">
+    <figure className="fd-photo"><img src="/img/founders.jpg" width="640" height="640" loading="lazy" alt="Sumit Jaiswal and Vipin Aanjana, Appzeto's founders, at the Appzeto office reception" /><figcaption>At the Appzeto office, Indore</figcaption></figure>
+    <div><p className="nw-eyebrow">Meet our founders</p><h2 className="h-xl">The two people behind Appzeto</h2>
+      <p className="lead">Appzeto is led by its two founders. Together they set the standard for how we work: honest advice, careful building and support that continues after launch.</p>
+      <ul className="fd-list">{founders.map(([n, r, d]) => <li key={n}><h3>{n}</h3><span>{r}</span><p>{d}</p></li>)}</ul>
+    </div></div></section>
+}
 export function About() {
   const s = useSite(), nums = useLive(), seen = useRef(false), [go, setGo] = useState(false)
   const offices = Math.max(1, String(s.address || '').split(/\n+/).filter(Boolean).length)
@@ -263,6 +284,7 @@ export function About() {
       <blockquote className="ab-quote"><p>Our name starts inside a phone because most of our work ends up there.</p></blockquote>
       <div className="prose"><p className="nw-eyebrow">Our story</p><p>Businesses come to us with everything from a sentence to a full specification. We work through the same seven steps either way, and stay to look after what we launch.</p><p>We build mostly with React, Next.js, Node.js, MongoDB, Flutter and AWS.</p><p>Appzeto is a brand of {s.legalName}.</p></div>
     </div></section>
+    <Founders />
     <section className="sec sec-t"><div className="wrap"><p className="nw-eyebrow">How we work</p><h2 className="h-xl ab-vals-h">Four promises</h2>
       <ul className="ab-vals">{values.map(([t, d, icon], i) => <li key={t} className={`ab-v${i}`}><svg viewBox="0 0 48 48" aria-hidden="true">{icon}</svg><h3>{t}</h3><p>{d}</p></li>)}</ul>
     </div></section>
