@@ -9,8 +9,36 @@ export default {
   serverExternalPackages: ['mongodb', 'mongodb-memory-server'],
   // The dev-only database never ships
   outputFileTracingExcludes: { '*': ['node_modules/mongodb-memory-server*/**', '.data/**', '.env*'] },
+  // Addresses from the old appzeto.com, so Google links and bookmarks land on the right page (308 = permanent)
+  async redirects() {
+    const move = (source, destination) => ({ source, destination, permanent: true })
+    return [
+      { source: '/:path*', has: [{ type: 'host', value: 'www.appzeto.com' }], destination: 'https://appzeto.com/:path*', permanent: true },
+      move('/services/web-development', '/services/website'),
+      move('/services/mobile-apps', '/services/mobile-application'),
+      move('/services/ai-solutions', '/services/ai-machine-learning'),
+      move('/services/cloud-devops', '/services/devops-cloud'),
+      move('/services/custom-software', '/services/web-app'),
+      move('/services/cyber-security', '/services'),
+      move('/appzeto-multivendor', '/appzeto-all-in-one'),
+      move('/appzeto-hospital', '/products'),
+      move('/projects/:slug+', '/projects'),
+      move('/project/:slug*', '/projects'),
+      move('/blogs/:slug+', '/blogs'),
+      move('/offices/:slug*', '/contact'),
+      move('/team', '/about'),
+      move('/demo', '/contact'),
+      move('/chit-chat', '/contact'),
+      move('/login', '/admin/login'),
+      move('/hr', '/admin/login'),
+      move('/admin/signup', '/admin/login'),
+    ]
+  },
   async headers() {
-    return [{ source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] },
+    return [
+      // Only appzeto.com itself goes into search results; test and preview addresses stay out
+      { source: '/:path*', missing: [{ type: 'host', value: '(www\\.)?appzeto\\.com' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-store' }] },
       { source: '/api/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }, { key: 'Cache-Control', value: 'no-store' }] }]
   },
 }

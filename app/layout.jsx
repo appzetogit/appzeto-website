@@ -13,6 +13,7 @@ import { getSite, siteForPages } from '../src/server/settings.js'
 export const revalidate = 3600
 
 export const metadata = {
+  metadataBase: new URL('https://appzeto.com'),
   title: 'Appzeto | Websites, apps and ready-to-launch platforms',
   description: 'Appzeto designs and builds websites, mobile apps and food, taxi, quick commerce, pharmacy, home services, hotel and all-in-one apps from Indore.',
   icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
