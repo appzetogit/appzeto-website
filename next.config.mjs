@@ -22,6 +22,15 @@ export default {
       move('/services/cyber-security', '/services'),
       // No startup package any more: the ready-to-launch apps are the closest thing
       ...["/startup-package", "/startup-packages", "/startup", "/packages", "/package", "/pricing", "/plans"].map(p => move(p, "/products")),
+      move("/our-work", "/projects"),
+      // The real blog posts from the old WordPress site (24-25 April and 27 December 2023).
+      // Everything else under dated addresses was spam and is answered "410 Gone" in proxy.js.
+      move("/2023/04/25/5-key-steps-to-building-a-successful-startup", "/products"),
+      move("/2023/12/27/off-page-seo-services", "/services/seo-services"),
+      move("/2023/12/27/seo-friendly-website", "/services/seo-services"),
+      move("/2023/04/24/:slug", "/blogs"),
+      move("/2023/04/25/:slug", "/blogs"),
+      move("/2023/12/27/:slug", "/blogs"),
       move('/appzeto-multivendor', '/appzeto-all-in-one'),
       move('/appzeto-hospital', '/products'),
       move('/projects/:slug+', '/projects'),
