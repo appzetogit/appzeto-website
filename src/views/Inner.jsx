@@ -49,7 +49,7 @@ export function ContactBlock({ h1 }) {
   const ref = useLive(), H = h1 ? 'h1' : 'h2', ctl = useRef({ mode: null })
   return <section className="contact" id="contact-form" ref={ref}><div className="wrap contact-grid">
     <div className="contact-l"><H className="h-xl">What’s the idea?</H><p className="lead">A sentence is enough to start.</p>
-      <ul className="reach">{s.phones.map(p => <li key={p.href}><a href={p.href}>{p.label}</a></li>)}<li><a href={`mailto:${s.email}`}>{s.email}</a></li></ul>{waLink && <a className="btn btn-wa" href={waLink} target="_blank" rel="noopener noreferrer"><WaIcon />Chat on WhatsApp</a>}<address>{String(s.address || '').split(/\n+/).filter(Boolean).map(a => <span key={a} className="addr-line">{a}</span>)}</address></div>
+      <ul className="reach">{s.phones.map(p => <li key={p.href}><a href={p.href}>{p.label}</a></li>)}<li><a href={`mailto:${s.email}`}>{s.email}</a></li></ul>{waLink && <a className="btn btn-wa" href={waLink} target="_blank" rel="noopener noreferrer"><WaIcon />Chat on WhatsApp</a>}<address>{String(s.address || '').split(/\n+/).filter(Boolean).map((a, i, all) => <span key={a} className="addr-line">{all.length > 1 && <b className="addr-tag">Office {i + 1}</b>}{a}</span>)}</address></div>
     <div className="device" onFocus={() => { ctl.current.mode = 'type' }} onBlur={() => { ctl.current.mode = null }} onSubmit={() => { ctl.current.mode = null }}><div className="peek"><Mascot ctl={ctl} /></div><div className="device-in"><Form kind="idea" subject="New idea from the website" fields={ideaFields} /></div></div>
   </div></section>
 }
